@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jambo Labs – AI for People, Technology for the Planet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --blue: #A8D8FF;
+      --deep-blue: #345C85;
+      --red: #FF4A4A;
+      --white: #FFFFFF;
+      --grey: #F4F6FA;
+      --text-dark: #1F2933;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: var(--deep-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--blue);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-mark::before {
+      content: "";
+      position: absolute;
+      inset: 45% 12% 0 12%;
+      background: var(--white);
+      border-radius: 50% 50% 0 0;
+      transform: translateY(20%);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .nav-links a { color: #4a5568; font-weight: 500; }
+    .nav-links a:hover { color: var(--deep-blue); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: white;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline {
+      border: 1px solid var(--deep-blue);
+      color: var(--deep-blue);
+      background: white;
+    }
+    .btn-outline:hover {
+      background: var(--deep-blue);
+      color: white;
+    }
+    section {
+      padding: 4rem 0;
+    }
+    .hero {
+      background: linear-gradient(150deg, var(--blue), var(--white));
+      padding: 4.5rem 0 4rem 0;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.1rem);
+      margin-bottom: 1rem;
+      color: var(--deep-blue);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+    }
+    .hero-badges {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .hero-img {
+      border-radius: 24px;
+      background: radial-gradient(circle at top, var(--white), var(--blue));
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-mountain {
+      position: absolute;
+      inset: 40% 10% 0 10%;
+      background: var(--white);
+      border-radius: 50% 50% 0 0;
+    }
+    .hero-sun {
+      position: absolute;
+      top: 18%;
+      left: 18%;
+      width: 64px;
+      height: 64px;
+      background: var(--red);
+      border-radius: 999px;
+      opacity: 0.9;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: var(--grey);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 0.75rem;
+      color: var(--deep-blue);
+    }
+    .muted { color: #6b7280; font-size: 0.95rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .step-index {
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 0.2rem;
+    }
+    .quote {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--red);
+      background: #fff5f5;
+      border-radius: 8px;
+      font-size: 0.98rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 2rem;
+      margin-top: 1.4rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 1.5rem;
+      margin-top: 1.3rem;
+    }
+    .team-card {
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 1.2rem;
+    }
+    .team-card h3 {
+      margin-bottom: 0.15rem;
+    }
+    .team-role {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+    form {
+      margin-top: 1.2rem;
+      display: grid;
+      gap: 0.8rem;
+      max-width: 420px;
+    }
+    input, textarea {
+      padding: 0.6rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font: inherit;
+      width: 100%;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-img { order: -1; margin-bottom: 1.5rem; }
+      .nav-links { display: none; } /* keep header simple on mobile */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <img src="assets/logo.png" alt="Jambo Labs Logo" style="height:32px;">
+      </div>
+      <nav class="nav-links">
+        <a href="#what">What we do</a>
+        <a href="#model">How we work</a>
+        <a href="#impact">Impact</a>
+        <a href="#clients">For clients</a>
+        <a href="#students">For students</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>AI for people, technology for the planet.</h1>
+          <p>
+            Jambo Labs builds high-impact applications and AI solutions in health and the environment,
+            then reinvests part of our revenue to protect land from deforestation and create sustainable
+            jobs in local communities.
+          </p>
+          <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+            <a href="#contact" class="btn btn-primary">Talk to us about a project</a>
+            <a href="#students" class="btn btn-outline">Join our talent network</a>
+          </div>
+          <p class="hero-badges">
+            Operating between Europe and Bangladesh · Ethical, high-quality engineering · Measurable environmental impact
+          </p>
+        </div>
+        <div class="hero-img" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-mountain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we do -->
+    <section id="what">
+      <div class="container">
+        <h2 class="section-title">What we build</h2>
+        <p class="muted">
+          We focus on applied AI and software products that improve lives and protect ecosystems.
+          We work with companies, NGOs and research labs that want to move fast without compromising ethics.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>AI for Health</h3>
+            <p>Predictive models for disease progression, decision-support tools for clinicians and researchers, and data pipelines for real-world evidence.</p>
+          </div>
+          <div class="card">
+            <h3>Climate &amp; Environment Tech</h3>
+            <p>Tools to monitor land use and deforestation, geospatial analytics, and decision systems for conservation, agriculture and resilience.</p>
+          </div>
+          <div class="card">
+            <h3>Impactful Digital Products</h3>
+            <p>End-to-end web and mobile apps, rapid prototyping and MVP builds, and integrations with your existing systems and data stack.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model -->
+    <section id="model">
+      <div class="container">
+        <h2 class="section-title">A cross-continental engineering model</h2>
+        <p class="muted">
+          Strategy, product and client interface are led from Europe. Deep technical work is powered by exceptional engineers in Bangladesh.
+          The pricing difference creates healthy margins — and part of those margins fund conservation and sustainable jobs through the Jambo Foundation.
+        </p>
+        <div class="quote">
+          You get world-class engineering at a fair price. Communities and ecosystems get long-term investments, not just short-term contracts.
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section id="impact" style="background:var(--grey);">
+      <div class="container">
+        <h2 class="section-title">The Jambo Foundation: protecting land, creating jobs</h2>
+        <p class="muted">
+          As Jambo Labs grows, so does our impact. Through the Jambo Foundation, we buy or secure land in regions at risk of deforestation,
+          turn these areas into protected zones, and create sustainable jobs for local communities as guides, rangers, biodiversity monitors
+          and eco-tourism hosts.
+        </p>
+        <div class="quote">
+          “Every line of code we ship brings us closer to another hectare of protected land.”
+        </div>
+      </div>
+    </section>
+
+    <!-- For clients -->
+    <section id="clients">
+      <div class="container">
+        <h2 class="section-title">For organisations that want impact and execution</h2>
+        <p class="muted">
+          We’re a good fit if you need AI or product teams that can deliver quickly and reliably, work in health, environment or impact-driven sectors,
+          and care about both cost-efficiency and ethical, sustainable practices.
+        </p>
+        <div class="steps">
+          <div class="card">
+            <div class="step-index">01 · Discover</div>
+            <h3>Understand the problem</h3>
+            <p>We run a 45–60 minute call to clarify your problem, data and constraints.</p>
+          </div>
+          <div class="card">
+            <div class="step-index">02 · Design</div>
+            <h3>Shape a focused engagement</h3>
+            <p>We propose a small, clear engagement: a prototype, sprint, or discovery phase.</p>
+          </div>
+          <div class="card">
+            <div class="step-index">03 · Build</div>
+            <h3>Dedicated pods</h3>
+            <p>A pod mixing senior leadership and Bangladeshi engineers executes with tight feedback loops.</p>
+          </div>
+          <div class="card">
+            <div class="step-index">04 · Deliver</div>
+            <h3>Ship and extend</h3>
+            <p>You receive working software, documentation, and options for long-term support or further experiments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Students & universities -->
+    <section id="students" style="background:var(--grey);">
+      <div class="container">
+        <h2 class="section-title">For students &amp; universities in Bangladesh</h2>
+        <p class="muted">
+          Jambo Labs also acts as a talent engine, discovering and mentoring the next generation of engineers
+          in Bangladesh through hackathons and innovation challenges.
+        </p>
+        <div class="two-col">
+          <div>
+            <h3>Students</h3>
+            <p>
+              Work on real international problems in AI and software, get mentorship from experienced engineers,
+              and access internships, part-time roles and paid project work.
+            </p>
+            <p><strong>Stay in the loop:</strong> upcoming Jambo Challenges, fellowship calls, and roles will be shared here.</p>
+          </div>
+          <div>
+            <h3>Universities &amp; clubs</h3>
+            <p>
+              Partner with us to host Jambo Challenges on campus, give your students global exposure, and connect your institution
+              to a growing network of impact-focused organisations.
+            </p>
+          </div>
+        </div>
+        <div style="margin-top:1.4rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+          <a href="#contact" class="btn btn-outline">I’m a student – keep me posted</a>
+          <a href="#contact" class="btn btn-outline">I’m faculty – host a Jambo Challenge</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Jambo Labs</h2>
+        <p class="muted">
+          Jambo Labs was founded by an international team combining experience in AI, health and climate with deep ties
+          to Bangladesh’s engineering talent.
+        </p>
+        <div class="team-grid">
+          <div class="team-card">
+            <h3>Jawwad</h3>
+            <div class="team-role">Founder &amp; Product Lead</div>
+            <p>Leads strategy, product and client relationships in Europe, turning complex health and climate problems into usable tools.</p>
+          </div>
+          <div class="team-card">
+            <h3>Antoine</h3>
+            <div class="team-role">AI &amp; Delivery Lead</div>
+            <p>AI engineer and project manager with experience in healthcare, ageing and environmental data, responsible for technical excellence and delivery.</p>
+          </div>
+          <div class="team-card">
+            <h3>Aayan</h3>
+            <div class="team-role">Talent &amp; Bangladesh Lead</div>
+            <p>Based in Bangladesh with strong university links, leads recruitment, hackathons and local partnerships.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="background:var(--grey);">
+      <div class="container">
+        <h2 class="section-title">Let’s talk</h2>
+        <p class="muted">
+          Whether you want to explore a project, host a hackathon, or join our talent network, we’d love to hear from you.
+        </p>
+        <div class="two-col">
+          <div>
+            <form>
+              <input type="text" name="name" placeholder="Name" />
+              <input type="email" name="email" placeholder="Email" />
+              <input type="text" name="org" placeholder="Organisation (optional)" />
+              <textarea name="message" placeholder="How can we help?"></textarea>
+              <button type="submit" class="btn btn-primary">Send message</button>
+            </form>
+          </div>
+          <div>
+            <p><strong>Email:</strong> hello@jambolabs.com</p>
+            <p><strong>LinkedIn:</strong> Jambo Labs (coming soon)</p>
+            <p><strong>Location:</strong> Operating across Europe &amp; Bangladesh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Jambo Labs. Technology that lifts communities and protects the planet.</p>
+    </div>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
+
